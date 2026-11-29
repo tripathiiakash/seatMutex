@@ -1,0 +1,11 @@
+packages:
+  - apps/*
+
+allowBuilds:
+  # Downloads the schema engine used by prisma migrate.
+  '@prisma/engines': true
+  prisma: true
+  # These ship prebuilt binaries, so their install scripts aren't needed.
+  '@parcel/watcher': false
+  esbuild: false
+  unrs-resolver: false
