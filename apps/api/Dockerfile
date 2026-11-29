@@ -15,3 +15,14 @@ COPY apps/api apps/api
 WORKDIR /repo/apps/api
 EXPOSE 4000
 CMD ["pnpm", "start:docker"]
+
+FROM deps AS build
+COPY apps/api apps/api
+RUN pnpm --filter api build
+
+FROM build AS prod
+ENV NODE_ENV=production
+WORKDIR /repo/apps/api
+EXPOSE 4000
+# Apply pending migrations, then start the compiled server.
+CMD ["sh", "-c", "pnpm exec prisma migrate deploy && node dist/main"]
