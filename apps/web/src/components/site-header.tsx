@@ -13,7 +13,7 @@ export async function SiteHeader() {
     <header className="sticky top-0 z-10 border-b border-line bg-surface/95 backdrop-blur">
       <div className="mx-auto flex h-16 max-w-6xl items-center gap-4 px-4">
         <Link href="/" className="text-lg font-bold tracking-tight">
-          Seat<span className="text-accent">Flow</span>
+          Seat<span className="text-accent">Mutex</span>
         </Link>
 
         <form action="/" className="ml-auto hidden flex-1 sm:block sm:max-w-sm">
