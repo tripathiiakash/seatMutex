@@ -39,9 +39,9 @@ test('books two seats from the movie page to the ticket', async ({ page, request
   await page.getByRole('button', { name: 'Pay now' }).click();
 
   await payOnSimulator(page, 'pay');
-  await expect(page).toHaveURL(/\/bookings\/SF-[A-Z0-9]{8}\?new=1/);
+  await expect(page).toHaveURL(/\/bookings\/SM-[A-Z0-9]{8}\?new=1/);
   await expect(page.getByText("You're all set!")).toBeVisible();
-  await expect(page.getByRole('img', { name: /QR code for booking SF-/ })).toBeVisible();
+  await expect(page.getByRole('img', { name: /QR code for booking SM-/ })).toBeVisible();
   await expect(page.getByText(`${first!.label}, ${second!.label}`)).toBeVisible();
 
   await page.getByRole('link', { name: 'My bookings' }).click();

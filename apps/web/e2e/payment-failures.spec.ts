@@ -23,7 +23,7 @@ test('a declined payment can be retried', async ({ page, request }) => {
 
   await page.getByRole('button', { name: 'Try paying again' }).click();
   await payOnSimulator(page, 'pay');
-  await expect(page).toHaveURL(/\/bookings\/SF-/);
+  await expect(page).toHaveURL(/\/bookings\/SM-/);
 });
 
 test('waits for a late webhook instead of trusting the redirect', async ({ page, request }) => {
@@ -33,7 +33,7 @@ test('waits for a late webhook instead of trusting the redirect', async ({ page,
 
   // Back on our site before the provider has told us anything.
   await expect(page.getByRole('heading', { name: 'Confirming your payment…' })).toBeVisible();
-  await expect(page).toHaveURL(/\/bookings\/SF-/, { timeout: 45_000 });
+  await expect(page).toHaveURL(/\/bookings\/SM-/, { timeout: 45_000 });
 });
 
 test('changing seats releases the hold', async ({ page, request }) => {

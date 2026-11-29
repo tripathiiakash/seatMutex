@@ -58,7 +58,7 @@ describe('Payment webhooks (e2e)', () => {
     const { payment, reservation, booking, seats } = await state(paymentId);
     expect(payment.status).toBe('SUCCEEDED');
     expect(reservation.status).toBe('CONFIRMED');
-    expect(booking?.reference).toMatch(/^SF-[2-9A-HJ-NP-Z]{8}$/);
+    expect(booking?.reference).toMatch(/^SM-[2-9A-HJ-NP-Z]{8}$/);
     expect(booking?.totalPaise).toBe(payment.amountPaise);
     expect(booking?.seats).toHaveLength(2);
     expect(booking?.ticket).toBeTruthy();

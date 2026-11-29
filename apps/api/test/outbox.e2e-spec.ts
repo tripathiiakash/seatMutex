@@ -76,7 +76,7 @@ describe('Outbox (e2e)', () => {
 
     const email = mailer.sent.at(-1);
     expect(mailer.sent.length).toBe(before + 1);
-    expect(email?.subject).toMatch(/^Booking confirmed: .+ \(SF-[A-Z0-9]{8}\)$/);
+    expect(email?.subject).toMatch(/^Booking confirmed: .+ \(SM-[A-Z0-9]{8}\)$/);
     expect(email?.text).toContain('Seats: A1, A2');
   });
 

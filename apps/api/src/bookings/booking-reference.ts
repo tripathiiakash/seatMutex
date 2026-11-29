@@ -6,5 +6,5 @@ const ALPHABET = '23456789ABCDEFGHJKMNPQRSTUVWXYZ';
 export function newBookingReference() {
   let code = '';
   for (let i = 0; i < 8; i++) code += ALPHABET[randomInt(ALPHABET.length)];
-  return `SF-${code}`;
+  return `SM-${code}`;
 }
