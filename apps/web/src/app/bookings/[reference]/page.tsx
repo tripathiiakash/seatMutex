@@ -31,7 +31,7 @@ export default async function TicketPage({ params, searchParams }: Props) {
       {justBooked && (
         <div role="status" className="mb-6 rounded-xl bg-success-soft p-4 text-success print:hidden">
           <p className="font-semibold">You&apos;re all set!</p>
-          <p className="text-sm">We&apos;ve emailed your confirmation. Show this ticket at the entrance.</p>
+          <p className="text-sm">Show this ticket at the entrance.</p>
         </div>
       )}
 
