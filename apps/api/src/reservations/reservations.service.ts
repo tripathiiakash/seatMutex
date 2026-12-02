@@ -85,6 +85,7 @@ export class ReservationsService {
         const existing = await this.findByIdempotencyKey(user.id, idempotencyKey);
         if (existing) return this.replay(existing, dto.showtimeId, seatIds);
       }
+      // Two tabs submitting at the same time can race past the initial check.
       if (isUniqueViolation(err, 'reservations_one_active_hold')) {
         throw new ConflictException(
           'You are already holding seats for this show in another tab. Try again.',
