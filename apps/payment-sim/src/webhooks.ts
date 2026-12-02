@@ -4,6 +4,7 @@ import { newId, type Order } from './store.ts';
 
 export type Delivery = 'normal' | 'late' | 'duplicate' | 'drop';
 
+// Exponential backoff delays before giving up on a failed webhook delivery.
 const RETRY_DELAYS_MS = [1_000, 2_000, 4_000, 8_000, 16_000];
 
 // Same scheme as most providers: HMAC over "timestamp.body", so a captured
