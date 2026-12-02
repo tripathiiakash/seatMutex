@@ -1,6 +1,7 @@
 import { randomInt } from 'node:crypto';
 
 // No 0/O, 1/I/L, so it can be read out over the phone at the box office.
+// Uses crypto.randomInt to avoid modulo bias across the 31-character alphabet.
 const ALPHABET = '23456789ABCDEFGHJKMNPQRSTUVWXYZ';
 
 export function newBookingReference() {
