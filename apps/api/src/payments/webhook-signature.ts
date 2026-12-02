@@ -28,6 +28,7 @@ export function verifyWebhookSignature(
     .digest();
 
   // More than one v1 is allowed so the provider can rotate secrets.
+  // Length must match before timingSafeEqual, which throws on mismatched buffers.
   return (parts.get('v1') ?? []).some((candidate) => {
     const given = Buffer.from(candidate, 'hex');
     return given.length === expected.length && timingSafeEqual(given, expected);
