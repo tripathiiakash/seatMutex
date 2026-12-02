@@ -65,6 +65,7 @@ export function useSeatUpdates(showtimeId: string, handlers: Handlers): LiveStat
           handlersRef.current.onResync();
         }
       };
+      // Guard with `closed` so unmounting doesn't schedule a reconnect.
       socket.onclose = () => {
         if (closed) return;
         setStatus('offline');
